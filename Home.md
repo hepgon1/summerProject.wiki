@@ -1,1 +1,1 @@
-Welcome to the summerProject wiki!
+Welcome to the Anime project Wiki!
