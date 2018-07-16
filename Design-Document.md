@@ -33,7 +33,17 @@ We started with 54 possible predictors.  We eliminated several.  Here is the cri
 2. Columns that were repeats of another column.  We had several versions of the title of the anime and we eliminated those columns.
 3. Columns that required text mining.  For the purpose of this project and our short deadlines, we chose not to text mine the fields.  
 4. Columns that had no documentation.  We had several columns we could not decipher what the column was for or how it was created.  Some of the columns did not have associated documentation on either the Kaggle site or on the GitHub site.  We eliminated the ones that we did not understand.    
+5. ID fields.  We removed the Identification fields.
 
+### Exploration of the Joined Dataset
+We further explored the dataset to find skewness, to understand if we needed to center and scale the data later, and to find near zero variance of the data.  We found that all of our continuous predictors are skewed and will need to be centered and scaled.  
+
+In the end, we found 33 columns that were valid choices for predictors. Three of the columns will be removed because they are either the response or the name of the person/anime.
+
+### Data Cleansing
+We chose to:
+(NEED TO FILL THIS IN)
+  
 ## Responses and Actions
 
 ## Deliverable
