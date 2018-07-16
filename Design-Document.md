@@ -26,7 +26,8 @@ We decided to use the unaltered version of the data because we wanted to clean t
 ### Large Volumes
 Our dataset consisted of three files, one of which, the User ratings of Anime, was over 64 Million rows.  We had to figure out a way to get a random sample. What we decided to do, was to read in 2000 rows at a time and get 20 random rows from the file.  This gave us 660,000 rows to work with.  We then joined the output to the other two files.  Now we had a nice sized random file that we can split into training and test and make several different types of models to look at the data. 
 
-###Choosing Predictors
+### Choosing Predictors
+
 We started with 54 possible predictors.  We eliminated several.  Here is the criteria for elimination:
 1. Near zero variance.  We had a few columns in the anime and the user dataset that had little variance.
 2. Columns that were repeats of another column.  We had several versions of the title of the anime and we eliminated those columns.
