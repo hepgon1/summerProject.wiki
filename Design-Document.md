@@ -38,12 +38,59 @@ We started with 54 possible predictors.  We eliminated several.  Here is the cri
 ### Exploration of the Joined Dataset
 We further explored the dataset to find skewness, to understand if we needed to center and scale the data later, and to find near zero variance of the data.  We found that all of our continuous predictors are skewed and will need to be centered and scaled.  
 
-In the end, we found 33 columns that were valid choices for predictors. Three of the columns will be removed because they are either the response or the name of the person/anime.
+In the end, we found 26 columns that were valid choices for predictors. 
 
 ### Data Cleansing
 We chose to:
-(NEED TO FILL THIS IN)
-  
-## Responses and Actions
+We had several columns that were categorical and had thousand or more categories.  We binned these into bins of no more than 6 categories each. 
 
-## Deliverable
+1. last_online: We used only the year and binned accordingly 
+* blank or 1900 into Not reported or 1900
+* Greater than 1900 to 2017 into Before 2018
+* Equal to 2018 into 2018
+
+2. join_date: We used only the year and binned them accordingly
+* Early - before 2009
+* Middle = 2009 - 2012
+* Late = 2012 - current
+
+3. Gender: We moved all the blanks to Non-Binary category
+
+4. Anime Source: We created bins of Book, Game, Manga, Original, or Other and binned the sources accordingly
+
+5. duration: We binned duration according to minutes and hours
+* 1-20 minutes
+* 21-40 minutes
+* 40-60 minutes
+* 1 hour
+* Movie length
+* Unknown
+
+6. Related: The related category was binned according to the type of relations
+* Adaptations
+* Relatives
+* Alternatives
+* Other
+
+7. Licensor
+
+8. Studio
+
+9. Producer
+
+10. Broadcast
+
+11. Response Variable - My_Score: we binned the response variable into two categories
+* High - 8 to 10 score
+* Low - 7 and below score
+
+## Models
+
+We chose to use four different models
+Support Vector Machine
+
+Random Forest
+
+K-Nearest Neighbor
+
+Logistic Regression
