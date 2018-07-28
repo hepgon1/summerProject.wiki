@@ -90,6 +90,8 @@ We chose to use four different models
 Support Vector Machine
 
 Random Forest
+  The Random Forest method 
+
 
 K-Nearest Neighbor
 
