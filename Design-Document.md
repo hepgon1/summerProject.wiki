@@ -87,12 +87,246 @@ We had several columns that were categorical and had thousand or more categories
 ## Models
 
 We chose to use four different models
-Support Vector Machine
+###Linear Discriminant Analysis 
 
-Random Forest
-  The Random Forest method 
+13005 samples
+   17 predictor
+    2 classes: 'high', 'low' 
+
+Pre-processing: centered (31), scaled (31) 
+Resampling: Cross-Validated (10 fold) 
+Summary of sample sizes: 11704, 11704, 11704, 11705, 11705, 11704, ... 
+Resampling results:
+
+  ROC        Sens      Spec     
+  0.7249404  0.730963  0.5900854
+
+###Prediction for LDA:
+Confusion Matrix and Statistics
+
+          Reference
+Prediction high  low
+      high 1607  846
+      low   642 1238
+                                          
+               Accuracy : 0.6566          
+                 95% CI : (0.6422, 0.6707)
+    No Information Rate : 0.519           
+    P-Value [Acc > NIR] : < 2.2e-16       
+                                          
+                  Kappa : 0.3097          
+ Mcnemar's Test P-Value : 1.421e-07       
+                                          
+            Sensitivity : 0.7145          
+            Specificity : 0.5940          
+         Pos Pred Value : 0.6551          
+         Neg Pred Value : 0.6585          
+             Prevalence : 0.5190          
+         Detection Rate : 0.3709          
+   Detection Prevalence : 0.5661          
+      Balanced Accuracy : 0.6543          
+                                          
+       'Positive' Class : high    
+
+###Random Forest
+13005 samples
+   17 predictor
+    2 classes: 'high', 'low' 
+
+No pre-processing
+Resampling: Cross-Validated (10 fold) 
+Summary of sample sizes: 11705, 11704, 11705, 11704, 11704, 11705, ... 
+Resampling results across tuning parameters:
+
+  mtry  ROC        Sens       Spec     
+   1    0.7089433  0.7694815  0.5253316
+   2    0.7348069  0.7131852  0.6260537
+   3    0.7409408  0.7134815  0.6319688
+   4    0.7411425  0.7099259  0.6374060
+   5    0.7420836  0.7103704  0.6383647
+   6    0.7414349  0.7131852  0.6390045
+   7    0.7402239  0.7108148  0.6351668
+   8    0.7414083  0.7146667  0.6358091
+   9    0.7411436  0.7121481  0.6425240
+  10    0.7408649  0.7108148  0.6385245
+  11    0.7411478  0.7124444  0.6396478
+  12    0.7409817  0.7154074  0.6378883
+  13    0.7411690  0.7170370  0.6382073
+  14    0.7416448  0.7177778  0.6388475
+  15    0.7409475  0.7160000  0.6372458
+
+ROC was used to select the optimal model using the largest value.
+The final value used for the model was mtry = 5.
+
+###Prediction for Random Forest
+Confusion Matrix and Statistics
+
+          Reference
+Prediction high  low
+      high 1558  747
+      low   691 1337
+                                          
+               Accuracy : 0.6681          
+                 95% CI : (0.6539, 0.6821)
+    No Information Rate : 0.519           
+    P-Value [Acc > NIR] : <2e-16          
+                                          
+                  Kappa : 0.3346          
+ Mcnemar's Test P-Value : 0.147           
+                                          
+            Sensitivity : 0.6928          
+            Specificity : 0.6416          
+         Pos Pred Value : 0.6759          
+         Neg Pred Value : 0.6593          
+             Prevalence : 0.5190          
+         Detection Rate : 0.3596          
+   Detection Prevalence : 0.5320          
+      Balanced Accuracy : 0.6672          
+                                          
+       'Positive' Class : high    
+
+###K-Nearest Neighbor
+k-Nearest Neighbors 
+
+13005 samples
+   17 predictor
+    2 classes: 'high', 'low' 
+
+Pre-processing: centered (31), scaled (31) 
+Resampling: Cross-Validated (10 fold) 
+Summary of sample sizes: 11705, 11704, 11704, 11704, 11704, 11705, ... 
+Resampling results across tuning parameters:
+
+  k   ROC        Sens       Spec     
+  35  0.6922927  0.7222222  0.5509186
+  36  0.6922308  0.7197037  0.5489983
+  37  0.6928322  0.7229630  0.5490009
+  38  0.6935481  0.7244444  0.5458037
+  39  0.6936271  0.7284444  0.5477229
+  40  0.6941220  0.7317037  0.5483640
+  41  0.6940125  0.7317037  0.5480442
+  42  0.6947401  0.7334815  0.5459668
+  43  0.6946593  0.7325926  0.5470814
+  44  0.6946258  0.7308148  0.5461219
+  45  0.6950272  0.7322963  0.5462840
+  46  0.6958734  0.7328889  0.5458035
+  47  0.6958329  0.7364444  0.5480404
+  48  0.6956580  0.7376296  0.5493222
+  49  0.6959785  0.7367407  0.5499594
+  50  0.6964822  0.7364444  0.5474004
+  51  0.6961736  0.7358519  0.5469191
+  52  0.6959468  0.7334815  0.5472422
+  53  0.6956240  0.7334815  0.5478794
+  54  0.6960195  0.7325926  0.5458017
+  55  0.6957067  0.7360000  0.5432455
+
+ROC was used to select the optimal model using the largest value.
+The final value used for the model was k = 50.
+
+###Prediction for KNN
+Confusion Matrix and Statistics
+
+          Reference
+Prediction high  low
+      high 1626  941
+      low   623 1143
+                                          
+               Accuracy : 0.639           
+                 95% CI : (0.6245, 0.6534)
+    No Information Rate : 0.519           
+    P-Value [Acc > NIR] : < 2.2e-16       
+                                          
+                  Kappa : 0.273           
+ Mcnemar's Test P-Value : 1.095e-15       
+                                          
+            Sensitivity : 0.7230          
+            Specificity : 0.5485          
+         Pos Pred Value : 0.6334          
+         Neg Pred Value : 0.6472          
+             Prevalence : 0.5190          
+         Detection Rate : 0.3753          
+   Detection Prevalence : 0.5924          
+      Balanced Accuracy : 0.6357          
+                                          
+       'Positive' Class : high        
 
 
-K-Nearest Neighbor
+###Logistic Regression:
+Generalized Linear Model 
 
-Logistic Regression
+13005 samples
+   17 predictor
+    2 classes: 'high', 'low' 
+
+Pre-processing: centered (31), scaled (31) 
+Resampling: Cross-Validated (10 fold) 
+Summary of sample sizes: 11705, 11704, 11705, 11704, 11704, 11704, ... 
+Resampling results:
+
+  ROC        Sens       Spec     
+  0.7289973  0.7054815  0.6282957
+
+
+Prediction for Logistic Regression
+Confusion Matrix and Statistics
+
+          Reference
+Prediction high  low
+      high 1544  761
+      low   705 1323
+                                          
+               Accuracy : 0.6617          
+                 95% CI : (0.6474, 0.6758)
+    No Information Rate : 0.519           
+    P-Value [Acc > NIR] : <2e-16          
+                                          
+                  Kappa : 0.3217          
+ Mcnemar's Test P-Value : 0.1509          
+                                          
+            Sensitivity : 0.6865          
+            Specificity : 0.6348          
+         Pos Pred Value : 0.6698          
+         Neg Pred Value : 0.6524          
+             Prevalence : 0.5190          
+         Detection Rate : 0.3563          
+   Detection Prevalence : 0.5320          
+      Balanced Accuracy : 0.6607          
+                                          
+       'Positive' Class : high   
+
+###Stepwise AIC
+Final Model features:
+[1] ".outcome"                         
+ [2] "anime_srcManga"                   
+ [3] "anime_srcOther"                   
+ [4] "anime_lenmovie"                   
+ [5] "rateR+"                           
+ [6] "score"                            
+ [7] "scored_by"                        
+ [8] "rank"                             
+ [9] "popularity"                       
+[10] "favorites"                        
+[11] "user_watching"                    
+[12] "user_completed"                   
+[13] "user_onhold"                      
+[14] "user_dropped"                     
+[15] "user_plantowatch"                 
+[16] "lst_online_yrBefore 2018"         
+[17] "lst_online_yrNot Reported or 1900"
+[18] "join_yrLate"                      
+[19] "gnd_grpNon-Binary"                
+[20] "broadcastedSunday"        
+
+Generalized Linear Model with Stepwise Feature Selection 
+
+13005 samples
+   25 predictor
+    2 classes: 'high', 'low' 
+
+Pre-processing: centered (45), scaled (45) 
+Resampling: Bootstrapped (25 reps) 
+Summary of sample sizes: 13005, 13005, 13005, 13005, 13005, 13005, ... 
+Resampling results:
+
+  Accuracy   Kappa    
+  0.6658858  0.3292602
