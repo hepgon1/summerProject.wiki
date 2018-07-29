@@ -269,6 +269,90 @@ Resampling results:
   ROC        Sens       Spec     
   0.7289973  0.7054815  0.6282957
 
+Call:
+NULL
+
+Deviance Residuals: 
+    Min       1Q   Median       3Q      Max  
+-3.9857  -1.0199  -0.5171   1.0585   4.0637  
+
+Coefficients:
+                                      Estimate Std. Error z value Pr(>|z|)
+(Intercept)                         -0.0418765  0.0206818  -2.025 0.042888
+anime_srcGame                        0.0096596  0.0203922   0.474 0.635721
+anime_srcManga                       0.0540042  0.0239570   2.254 0.024183
+anime_srcOther                       0.0435201  0.0249922   1.741 0.081622
+`anime_len21-40`                    -0.0084018  0.0325771  -0.258 0.796480
+`anime_len41-60`                    -0.0128955  0.0224941  -0.573 0.566454
+anime_lenhour                        0.0022118  0.0282156   0.078 0.937518
+anime_lenmovie                      -0.0543903  0.0254785  -2.135 0.032781
+`rateR+`                            -0.0299046  0.0199912  -1.496 0.134683
+score                               -1.2297513  0.0955654 -12.868  < 2e-16
+scored_by                           -0.0176270  0.0432166  -0.408 0.683366
+rank                                -0.3033165  0.0881405  -3.441 0.000579
+popularity                          -0.0044259  0.0340702  -0.130 0.896642
+favorites                            0.0646943  0.0467372   1.384 0.166293
+user_watching                       -0.2418952  0.0336717  -7.184 6.77e-13
+user_completed                       0.2171446  0.0333572   6.510 7.53e-11
+user_onhold                          0.0323330  0.0221283   1.461 0.143971
+user_dropped                         0.4934869  0.1176941   4.193 2.75e-05
+user_plantowatch                    -0.0167476  0.0212571  -0.788 0.430778
+`lst_online_yrBefore 2018`          -0.1463909  0.0252089  -5.807 6.36e-09
+`lst_online_yrNot Reported or 1900` -0.0746465  0.0236245  -3.160 0.001579
+join_yrLate                          0.0805235  0.0254124   3.169 0.001531
+join_yrMiddle                       -0.0241239  0.0242735  -0.994 0.320302
+gnd_grpMale                          0.0084097  0.0232226   0.362 0.717253
+`gnd_grpNon-Binary`                  0.0285517  0.0233086   1.225 0.220597
+broadcastedMonday                    0.0052386  0.0225122   0.233 0.815994
+broadcastedOther                    -0.0192955  0.0359190  -0.537 0.591133
+broadcastedSaturday                 -0.0166911  0.0245437  -0.680 0.496469
+broadcastedSunday                   -0.0204476  0.0256083  -0.798 0.424595
+broadcastedThursday                 -0.0114896  0.0233662  -0.492 0.622919
+broadcastedTuesday                  -0.0003899  0.0231429  -0.017 0.986557
+broadcastedWednesday                 0.0283572  0.0236155   1.201 0.229833
+                                       
+(Intercept)                         *  
+anime_srcGame                          
+anime_srcManga                      *  
+anime_srcOther                      .  
+`anime_len21-40`                       
+`anime_len41-60`                       
+anime_lenhour                          
+anime_lenmovie                      *  
+`rateR+`                               
+score                               ***
+scored_by                              
+rank                                ***
+popularity                             
+favorites                              
+user_watching                       ***
+user_completed                      ***
+user_onhold                            
+user_dropped                        ***
+user_plantowatch                       
+`lst_online_yrBefore 2018`          ***
+`lst_online_yrNot Reported or 1900` ** 
+join_yrLate                         ** 
+join_yrMiddle                          
+gnd_grpMale                            
+`gnd_grpNon-Binary`                    
+broadcastedMonday                      
+broadcastedOther                       
+broadcastedSaturday                    
+broadcastedSunday                      
+broadcastedThursday                    
+broadcastedTuesday                     
+broadcastedWednesday                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 18010  on 13004  degrees of freedom
+Residual deviance: 15762  on 12973  degrees of freedom
+AIC: 15826
+
+Number of Fisher Scoring iterations: 7
 
 Prediction for Logistic Regression
 Confusion Matrix and Statistics
