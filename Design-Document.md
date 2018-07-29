@@ -87,6 +87,7 @@ We had several columns that were categorical and had thousand or more categories
 ## Models
 
 We chose to use four different models
+
 ###Linear Discriminant Analysis 
 
 13005 samples
@@ -102,6 +103,7 @@ Resampling results:
   0.7249404  0.730963  0.5900854
 
 ###Prediction for LDA:
+
 Confusion Matrix and Statistics
 
           Reference
@@ -159,6 +161,7 @@ ROC was used to select the optimal model using the largest value.
 The final value used for the model was mtry = 5.
 
 ###Prediction for Random Forest
+
 Confusion Matrix and Statistics
 
           Reference
